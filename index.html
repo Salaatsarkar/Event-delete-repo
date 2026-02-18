@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Delete</title>
+</head>
+<body>
+    <h1 id="h1"> Remove Your Unnecessary information</h1>
+    <input type="text" name="" id="input-text" placeholder="Write Delete">
+    <button id="delete-btn" disabled>Delete</button>
+
+    <script>
+        document.getElementById('input-text').addEventListener('keyup', function(event){
+         const keyupValue = event.target.value;
+        //  console.log('typing', keyupValue);
+         const deleteBtn = document.getElementById('delete-btn');
+         if(keyupValue === 'delete')
+         {
+            deleteBtn.removeAttribute('disabled');
+            console.log('working');
+            const hideBtn = document.getElementById('delete-btn').addEventListener('click', function(){
+            const hideText = document.getElementById('h1');
+            hideText.style.display = 'none';
+
+            })
+           
+         }
+         else{
+            deleteBtn.setAttribute('disabled', true);
+            console.log('not working');
+         }
+        })
+
+    </script>
+</body>
+</html>
